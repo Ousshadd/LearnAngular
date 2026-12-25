@@ -1,59 +1,95 @@
 # LearnAngular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.0.
+LearnAngular est une plateforme locale de cours et de quiz pour apprendre Angular et Node.js. Elle propose 16 chapitres et une banque de 80 questions QCM : 5 questions pour chacun des 8 chapitres Angular et des 8 chapitres Node.js.
 
-## Development server
+## Stack technique
 
-To start a local development server, run:
+- Angular 22
+- Angular Router, SSR et HttpClient
+- Angular Material
+- TypeScript 6
+- RxJS
+- Express 5
+- Node.js
+- `bcryptjs` pour le hachage des mots de passe
+- `cors` pour les requêtes entre le frontend et l'API
+- Vitest pour les tests
+- Stockage JSON local dans `backend/data.json`
 
-```bash
-ng serve
+## Structure du dépôt
+
+```text
+LearnAngular/
+├── src/
+│   ├── app/
+│   │   ├── home/
+│   │   ├── login/
+│   │   ├── registre/
+│   │   ├── lessons/
+│   │   ├── quiz/
+│   │   └── services/
+│   ├── assets/
+│   └── main.ts
+├── public/
+├── backend/
+│   ├── server.js
+│   └── data.json
+├── angular.json
+├── package.json
+└── tsconfig.app.json
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Le backend n'utilise pas de fichier `package.json` séparé : ses dépendances Express, CORS et bcryptjs sont déclarées dans le `package.json` à la racine.
 
-## Code scaffolding
+## Prérequis
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js
+- npm
 
-```bash
-ng generate component component-name
-```
+## Installation
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Depuis la racine du projet :
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Lancement
 
-## Running unit tests
+Deux terminaux sont nécessaires.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Backend Node.js
+
+Dans le premier terminal :
 
 ```bash
-ng test
+npm run start:api
 ```
 
-## Running end-to-end tests
+L'API démarre sur `http://localhost:3001`.
 
-For end-to-end (e2e) testing, run:
+### Frontend Angular
+
+Dans le second terminal :
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+L'application Angular est accessible sur `http://localhost:4200`.
 
-## Additional Resources
+## Routes principales
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `/` : accueil
+- `/login` : connexion
+- `/registre` : inscription
+- `/lessons` : liste des cours et quiz
+- `/quiz/:id` : quiz du chapitre demandé
+
+## Scripts disponibles
+
+- `npm start` : lance le serveur de développement Angular
+- `npm run start:api` : lance l'API Express sur le port 3001
+- `npm run build` : génère le build Angular
+- `npm test` : lance les tests Vitest
+- `npm run watch` : lance le build Angular en mode surveillance
