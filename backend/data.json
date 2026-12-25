@@ -1,0 +1,140 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "fullname": "testtest",
+      "email": "aksiltest@gmail.com",
+      "password": "$2b$10$DI1l4Hsfdyzdky6EJvgE/exNT7pBGtofK6Q0Lz6WZ3DSHQa1TMMxq"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": 1,
+      "technology": "Angular",
+      "title": "Introduction à Angular",
+      "description": "Découvrir Angular et son architecture.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Quel fichier contient souvent la classe principale d’une application Angular autonome ?\",\"options\":[\"app.component.ts\",\"angular.json\",\"index.html\"],\"correctAnswer\":\"app.component.ts\"},{\"type\":\"qcm\",\"question\":\"Quel décorateur configure le nom d’un composant Angular ?\",\"options\":[\"@Component\",\"@Injectable\",\"@NgModule\"],\"correctAnswer\":\"@Component\"},{\"type\":\"qcm\",\"question\":\"Que permet de faire Angular pour une application web ?\",\"options\":[\"Construire une interface modulaire avec des composants\",\"Compiler uniquement du JavaScript serveur\",\"Remplacer directement le navigateur\"],\"correctAnswer\":\"Construire une interface modulaire avec des composants\"},{\"type\":\"qcm\",\"question\":\"Dans quel élément Angular associe-t-on un template HTML à un composant ?\",\"options\":[\"Dans la propriété template ou templateUrl du décorateur\",\"Dans package.json uniquement\",\"Dans une directive CSS\"],\"correctAnswer\":\"Dans la propriété template ou templateUrl du décorateur\"},{\"type\":\"qcm\",\"question\":\"Quel extrait crée correctement un composant standalone minimal ?\",\"options\":[\"@Component({ selector: \\\"app-root\\\", standalone: true, template: \\\"<h1>Hello</h1>\\\" })\",\"@Component(\\\"app-root\\\")\",\"new Component(\\\"app-root\\\")\"],\"correctAnswer\":\"@Component({ selector: \\\"app-root\\\", standalone: true, template: \\\"<h1>Hello</h1>\\\" })\"}]"
+    },
+    {
+      "id": 2,
+      "technology": "Angular",
+      "title": "Composants",
+      "description": "Créer des composants autonomes et réutilisables.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Quel rôle principal possède une classe de composant Angular ?\",\"options\":[\"Gérer les données et le comportement du composant\",\"Créer uniquement la base de données\",\"Exécuter une commande shell\"],\"correctAnswer\":\"Gérer les données et le comportement du composant\"},{\"type\":\"qcm\",\"question\":\"Quel décorateur déclare une classe comme composant ?\",\"options\":[\"@Component\",\"@Directive\",\"@Pipe\"],\"correctAnswer\":\"@Component\"},{\"type\":\"qcm\",\"question\":\"Quelle propriété du décorateur charge un fichier de feuille de styles ?\",\"options\":[\"styleUrl\",\"templateUrl\",\"selector\"],\"correctAnswer\":\"styleUrl\"},{\"type\":\"qcm\",\"question\":\"Pourquoi rendre un composant autonome avec standalone: true ?\",\"options\":[\"Pour pouvoir l’utiliser sans le déclarer dans un NgModule\",\"Pour supprimer son template\",\"Pour désactiver ses données\"],\"correctAnswer\":\"Pour pouvoir l’utiliser sans le déclarer dans un NgModule\"},{\"type\":\"qcm\",\"question\":\"Quel extrait déclare correctement un utilisateur dans UserComponent ?\",\"options\":[\"username = \\\"Oussama\\\";\",\"declare username;\",\"const username;\"],\"correctAnswer\":\"username = \\\"Oussama\\\";\"}]"
+    },
+    {
+      "id": 3,
+      "technology": "Angular",
+      "title": "Templates",
+      "description": "Afficher des données avec les templates Angular.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Quel binding affiche une valeur JavaScript dans le HTML ?\",\"options\":[\"Interpolation {{ username }}\",\"Structural routing\",\"Dependency injection\"],\"correctAnswer\":\"Interpolation {{ username }}\"},{\"type\":\"qcm\",\"question\":\"Quel binding transmet une valeur à une propriété HTML ?\",\"options\":[\"Property binding [src]\",\"Event binding (click)\",\"Interpolation {{ }}\"],\"correctAnswer\":\"Property binding [src]\"},{\"type\":\"qcm\",\"question\":\"Quel binding écoute un clic dans un template ?\",\"options\":[\"Event binding (click)\",\"Interpolation {{ }}\",\"Property binding [src]\"],\"correctAnswer\":\"Event binding (click)\"},{\"type\":\"qcm\",\"question\":\"Quel binding synchronise une saisie et une propriété ?\",\"options\":[\"Two-way binding [(ngModel)]\",\"Template routing\",\"Pipe uppercase\"],\"correctAnswer\":\"Two-way binding [(ngModel)]\"},{\"type\":\"qcm\",\"question\":\"Quel attribut convient pour afficher dynamiquement le texte alternatif d’une image ?\",\"options\":[\"[alt]=\\\"username\\\"\",\"alt=\\\"{{ }}\\\"\",\"(alt)=\\\"username\\\"\"],\"correctAnswer\":\"[alt]=\\\"username\\\"\"}]"
+    },
+    {
+      "id": 4,
+      "technology": "Angular",
+      "title": "Directives",
+      "description": "Utiliser les directives intégrées et personnalisées.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Quelle directive masque ou affiche un élément selon une condition ?\",\"options\":[\"*ngIf\",\"*ngFor\",\"routerLink\"],\"correctAnswer\":\"*ngIf\"},{\"type\":\"qcm\",\"question\":\"Quelle directive parcourt une liste dans un template ?\",\"options\":[\"*ngFor\",\"*ngIf\",\"ngModel\"],\"correctAnswer\":\"*ngFor\"},{\"type\":\"qcm\",\"question\":\"Dans *ngFor, à quoi sert let i = index ?\",\"options\":[\"À connaître la position courante de l’élément\",\"À modifier le tableau SQL\",\"À définir la couleur CSS\"],\"correctAnswer\":\"À connaître la position courante de l’élément\"},{\"type\":\"qcm\",\"question\":\"Quel élément affiche les cours issus d’un tableau ?\",\"options\":[\"<li *ngFor=\\\"let cours of quizzes\\\">{{ cours.title }}</li>\",\"<li *ngIf=\\\"cours\\\">{{ quizzes }}</li>\",\"<p>{{ quizzes.length }}</p>\"],\"correctAnswer\":\"<li *ngFor=\\\"let cours of quizzes\\\">{{ cours.title }}</li>\"},{\"type\":\"qcm\",\"question\":\"Quel usage est correct pour afficher seulement quand isLoggedIn est vrai ?\",\"options\":[\"*ngIf=\\\"isLoggedIn\\\"\",\"*ngFor=\\\"isLoggedIn\\\"\",\"[(ngModel)]=\\\"isLoggedIn\\\"\"],\"correctAnswer\":\"*ngIf=\\\"isLoggedIn\\\"\"}]"
+    },
+    {
+      "id": 5,
+      "technology": "Angular",
+      "title": "Services",
+      "description": "Partager la logique métier avec les services.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Quel pipe affiche une date dans un format Angular ?\",\"options\":[\"date\",\"slice\",\"uppercase\"],\"correctAnswer\":\"date\"},{\"type\":\"qcm\",\"question\":\"Quel pipe transforme une chaîne en majuscules ?\",\"options\":[\"uppercase\",\"currency\",\"date\"],\"correctAnswer\":\"uppercase\"},{\"type\":\"qcm\",\"question\":\"Quel pipe affiche un prix avec une devise ?\",\"options\":[\"currency\",\"slice\",\"lowercase\"],\"correctAnswer\":\"currency\"},{\"type\":\"qcm\",\"question\":\"Comment limiter une description à ses 50 premiers caractères ?\",\"options\":[\"description | slice:0:50\",\"description | currency\",\"description | date\"],\"correctAnswer\":\"description | slice:0:50\"},{\"type\":\"qcm\",\"question\":\"Quel extrait enchaîne deux pipes sur une description ?\",\"options\":[\"description | uppercase | slice:0:50\",\"description + uppercase\",\"new Pipe(description)\"],\"correctAnswer\":\"description | uppercase | slice:0:50\"}]"
+    },
+    {
+      "id": 6,
+      "technology": "Angular",
+      "title": "Injection de dépendances",
+      "description": "Configurer et injecter les dépendances.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Que permet l’injection de dépendances dans Angular ?\",\"options\":[\"Fournir une instance à un composant ou un service\",\"Créer les feuilles de style\",\"Compiler le HTML sans TypeScript\"],\"correctAnswer\":\"Fournir une instance à un composant ou un service\"},{\"type\":\"qcm\",\"question\":\"Quelle annotation rend un service disponible dans toute l’application ?\",\"options\":[\"providedIn: \\\"root\\\"\",\"standalone: false\",\"selector: \\\"app-root\\\"\"],\"correctAnswer\":\"providedIn: \\\"root\\\"\"},{\"type\":\"qcm\",\"question\":\"Où DataService stocke-t-il ses éléments dans l’exemple ?\",\"options\":[\"Dans une propriété items\",\"Dans angular.json\",\"Dans index.html\"],\"correctAnswer\":\"Dans une propriété items\"},{\"type\":\"qcm\",\"question\":\"Quel décorateur déclare une classe de service ?\",\"options\":[\"@Injectable\",\"@Component\",\"@Directive\"],\"correctAnswer\":\"@Injectable\"},{\"type\":\"qcm\",\"question\":\"Comment récupérer les données du service dans un composant ?\",\"options\":[\"Injecter DataService puis appeler getAll()\",\"Modifier directement angular.json\",\"Utiliser une variable globale HTML\"],\"correctAnswer\":\"Injecter DataService puis appeler getAll()\"}]"
+    },
+    {
+      "id": 7,
+      "technology": "Angular",
+      "title": "HTTP Client",
+      "description": "Communiquer avec une API REST.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Quel service Angular permet d’appeler une API REST ?\",\"options\":[\"HttpClient\",\"Router\",\"FormsModule\"],\"correctAnswer\":\"HttpClient\"},{\"type\":\"qcm\",\"question\":\"Comment transmettre une réponse HTTP à un tableau de cours ?\",\"options\":[\"this.authService.getQuizzes().subscribe({ next: data => this.quizzes = data })\",\"this.quizzes = fetch()\",\"this.router.navigate(data)\"],\"correctAnswer\":\"this.authService.getQuizzes().subscribe({ next: data => this.quizzes = data })\"},{\"type\":\"qcm\",\"question\":\"Quelle partie de subscribe traite une erreur réseau ?\",\"options\":[\"error\",\"next\",\"complete uniquement\"],\"correctAnswer\":\"error\"},{\"type\":\"qcm\",\"question\":\"Quelle méthode envoie une requête GET vers /api/items ?\",\"options\":[\"this.http.get(\\\"/api/items\\\")\",\"this.http.post(\\\"/api/items\\\")\",\"this.http.route(\\\"/api/items\\\")\"],\"correctAnswer\":\"this.http.get(\\\"/api/items\\\")\"},{\"type\":\"qcm\",\"question\":\"Que faire si l’appel API échoue ?\",\"options\":[\"Afficher ou enregistrer l’erreur dans la partie error\",\"Ignorer toutes les réponses\",\"Supprimer HttpClient\"],\"correctAnswer\":\"Afficher ou enregistrer l’erreur dans la partie error\"}]"
+    },
+    {
+      "id": 8,
+      "technology": "Angular",
+      "title": "Routing",
+      "description": "Créer une navigation avec Angular Router.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Quel module Angular gère les routes de l’application ?\",\"options\":[\"RouterModule\",\"FormsModule\",\"HttpClient\"],\"correctAnswer\":\"RouterModule\"},{\"type\":\"qcm\",\"question\":\"Quel chemin charge le composant LessonsComponent ?\",\"options\":[\"lessons\",\"quiz/:id\",\"login\"],\"correctAnswer\":\"lessons\"},{\"type\":\"qcm\",\"question\":\"Quelle route affiche un quiz identifié par son paramètre ?\",\"options\":[\"quiz/:id\",\"lessons\",\"registre\"],\"correctAnswer\":\"quiz/:id\"},{\"type\":\"qcm\",\"question\":\"Quel chemin redirige les URL inconnues ?\",\"options\":[\"** vers \\\"\\\"\",\"quiz vers lessons\",\"login vers quiz\"],\"correctAnswer\":\"** vers \\\"\\\"\"},{\"type\":\"qcm\",\"question\":\"Quel composant correspond à /login dans le routing ?\",\"options\":[\"Login\",\"Home\",\"Register\"],\"correctAnswer\":\"Login\"}]"
+    },
+    {
+      "id": 9,
+      "technology": "Node",
+      "title": "Introduction à Node.js",
+      "description": "Découvrir Node.js et son modèle événementiel.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"À quoi sert un serveur HTTP Node.js ?\",\"options\":[\"Répondre aux requêtes des clients\",\"Créer uniquement des feuilles de style\",\"Remplacer les navigateurs\"],\"correctAnswer\":\"Répondre aux requêtes des clients\"},{\"type\":\"qcm\",\"question\":\"Quel module natif crée un serveur HTTP dans l’exemple ?\",\"options\":[\"http\",\"express\",\"fs\"],\"correctAnswer\":\"http\"},{\"type\":\"qcm\",\"question\":\"Quelle méthode termine une réponse HTTP ?\",\"options\":[\"res.end()\",\"res.listen()\",\"res.create()\"],\"correctAnswer\":\"res.end()\"},{\"type\":\"qcm\",\"question\":\"Quel appel démarre l’écoute sur le port 3000 ?\",\"options\":[\"server.listen(3000)\",\"server.start(3000)\",\"server.run(3000)\"],\"correctAnswer\":\"server.listen(3000)\"},{\"type\":\"qcm\",\"question\":\"Quel type de contenu est envoyé dans l’exemple basique ?\",\"options\":[\"Du texte brut\",\"Un fichier ZIP\",\"Une image binaire\"],\"correctAnswer\":\"Du texte brut\"}]"
+    },
+    {
+      "id": 10,
+      "technology": "Node",
+      "title": "Express",
+      "description": "Créer des routes avec Express.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Quel framework simplifie la création d’API HTTP avec Node.js ?\",\"options\":[\"Express\",\"Angular\",\"Vitest\"],\"correctAnswer\":\"Express\"},{\"type\":\"qcm\",\"question\":\"Quel middleware permet de lire le JSON envoyé dans req.body ?\",\"options\":[\"express.json()\",\"express.static()\",\"express.listen()\"],\"correctAnswer\":\"express.json()\"},{\"type\":\"qcm\",\"question\":\"Quelle route répond à POST /api/users ?\",\"options\":[\"app.post(\\\"/api/users\\\", handler)\",\"app.get(\\\"/api/users\\\", handler)\",\"app.listen(\\\"/api/users\\\")\"],\"correctAnswer\":\"app.post(\\\"/api/users\\\", handler)\"},{\"type\":\"qcm\",\"question\":\"Quel objet contient les données envoyées au serveur ?\",\"options\":[\"req.body\",\"res.body\",\"app.body\"],\"correctAnswer\":\"req.body\"},{\"type\":\"qcm\",\"question\":\"Quel appel démarre le serveur Express ?\",\"options\":[\"app.listen(3000)\",\"app.start(3000)\",\"app.run(3000)\"],\"correctAnswer\":\"app.listen(3000)\"}]"
+    },
+    {
+      "id": 11,
+      "technology": "Node",
+      "title": "Middleware",
+      "description": "Ajouter des fonctions intermédiaires aux requêtes.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Que fait un middleware Express ?\",\"options\":[\"Il intercepte une requête avant la suite du traitement\",\"Il remplace uniquement le navigateur\",\"Il ferme la base de données\"],\"correctAnswer\":\"Il intercepte une requête avant la suite du traitement\"},{\"type\":\"qcm\",\"question\":\"Quelle fonction transmet la requête au middleware suivant ?\",\"options\":[\"next()\",\"done()\",\"send()\"],\"correctAnswer\":\"next()\"},{\"type\":\"qcm\",\"question\":\"Quel package est utilisé pour comparer un mot de passe haché ?\",\"options\":[\"bcryptjs\",\"express\",\"dotenv\"],\"correctAnswer\":\"bcryptjs\"},{\"type\":\"qcm\",\"question\":\"Quelle méthode génère un hash de mot de passe ?\",\"options\":[\"bcrypt.hash(password, 10)\",\"bcrypt.compare(password, 10)\",\"bcrypt.genSalt(password)\"],\"correctAnswer\":\"bcrypt.hash(password, 10)\"},{\"type\":\"qcm\",\"question\":\"À quoi sert bcrypt.compare(input, hash) ?\",\"options\":[\"Vérifier si l’entrée correspond au hash\",\"Créer une route Express\",\"Lire une variable .env\"],\"correctAnswer\":\"Vérifier si l’entrée correspond au hash\"}]"
+    },
+    {
+      "id": 12,
+      "technology": "Node",
+      "title": "Sécurité",
+      "description": "Protéger une API Node.js.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Quel outil de données définit un modèle Sequelize dans l’exemple ?\",\"options\":[\"sequelize.define()\",\"bcrypt.compare()\",\"express.json()\"],\"correctAnswer\":\"sequelize.define()\"},{\"type\":\"qcm\",\"question\":\"Quel champ User doit être unique dans l’exemple ?\",\"options\":[\"email\",\"fullname\",\"createdAt\"],\"correctAnswer\":\"email\"},{\"type\":\"qcm\",\"question\":\"Quelle méthode trouve tous les utilisateurs ?\",\"options\":[\"User.findAll()\",\"User.findByPk()\",\"User.create()\"],\"correctAnswer\":\"User.findAll()\"},{\"type\":\"qcm\",\"question\":\"Quelle méthode récupère un utilisateur par sa clé primaire ?\",\"options\":[\"User.findByPk(1)\",\"User.findAll()\",\"User.create()\"],\"correctAnswer\":\"User.findByPk(1)\"},{\"type\":\"qcm\",\"question\":\"Quelle méthode crée une nouvelle ligne utilisateur ?\",\"options\":[\"User.create({ ... })\",\"User.findAll({ ... })\",\"User.findByPk({ ... })\"],\"correctAnswer\":\"User.create({ ... })\"}]"
+    },
+    {
+      "id": 13,
+      "technology": "Node",
+      "title": "Variables d’environnement",
+      "description": "Configurer une application avec .env.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Où stocke-t-on généralement les valeurs sensibles comme DB_PASSWORD ?\",\"options\":[\"Dans un fichier .env\",\"Dans un fichier HTML\",\"Dans la feuille CSS\"],\"correctAnswer\":\"Dans un fichier .env\"},{\"type\":\"qcm\",\"question\":\"Quel module charge les variables d’environnement ?\",\"options\":[\"dotenv\",\"bcryptjs\",\"express\"],\"correctAnswer\":\"dotenv\"},{\"type\":\"qcm\",\"question\":\"Quelle variable indique le port du serveur dans l’exemple ?\",\"options\":[\"PORT\",\"DB_HOST\",\"DB_USER\"],\"correctAnswer\":\"PORT\"},{\"type\":\"qcm\",\"question\":\"Quelle méthode fournit une valeur de secours pour le port ?\",\"options\":[\"process.env.PORT || 3000\",\"process.env.PORT && 3000\",\"env.PORT(3000)\"],\"correctAnswer\":\"process.env.PORT || 3000\"},{\"type\":\"qcm\",\"question\":\"Quel extrait charge dotenv au démarrage ?\",\"options\":[\"require(\\\"dotenv\\\").config()\",\"import dotenv = \\\"load\\\"\",\"config.dotenv()\"],\"correctAnswer\":\"require(\\\"dotenv\\\").config()\"}]"
+    },
+    {
+      "id": 14,
+      "technology": "Node",
+      "title": "Authentification",
+      "description": "Inscrire et connecter des utilisateurs.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Pourquoi hache-t-on un mot de passe avant inscription ?\",\"options\":[\"Pour ne pas stocker le mot de passe en clair\",\"Pour accélérer les CSS\",\"Pour supprimer l’utilisateur\"],\"correctAnswer\":\"Pour ne pas stocker le mot de passe en clair\"},{\"type\":\"qcm\",\"question\":\"Quel module compare un mot de passe saisi à son hash ?\",\"options\":[\"bcrypt\",\"express.static\",\"dotenv\"],\"correctAnswer\":\"bcrypt\"},{\"type\":\"qcm\",\"question\":\"Quelle opération crée le sel d’un hash ?\",\"options\":[\"bcrypt.genSalt(10)\",\"bcrypt.compare(email, hash)\",\"bcrypt.hash(password, email)\"],\"correctAnswer\":\"bcrypt.genSalt(10)\"},{\"type\":\"qcm\",\"question\":\"Quelle réponse confirme une inscription réussie ?\",\"options\":[\"{ message: \\\"Inscrit !\\\" }\",\"{ message: \\\"Erreur\\\" }\",\"{ data: null }\"],\"correctAnswer\":\"{ message: \\\"Inscrit !\\\" }\"},{\"type\":\"qcm\",\"question\":\"Quelle méthode vérifie les identifiants lors de la connexion ?\",\"options\":[\"bcrypt.compare(password, user.password)\",\"User.findAll(password)\",\"bcrypt.hash(password, password)\"],\"correctAnswer\":\"bcrypt.compare(password, user.password)\"}]"
+    },
+    {
+      "id": 15,
+      "technology": "Node",
+      "title": "Bases de données",
+      "description": "Connecter une API à une base de données.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Quel dossier contient généralement les schémas Sequelize ?\",\"options\":[\"models\",\"routes\",\"public\"],\"correctAnswer\":\"models\"},{\"type\":\"qcm\",\"question\":\"Quel dossier contient la logique métier derrière les requêtes ?\",\"options\":[\"controllers\",\"assets\",\"node_modules\"],\"correctAnswer\":\"controllers\"},{\"type\":\"qcm\",\"question\":\"Quel dossier associe les chemins aux gestionnaires ?\",\"options\":[\"routes\",\"models\",\"styles\"],\"correctAnswer\":\"routes\"},{\"type\":\"qcm\",\"question\":\"Quel fichier Express démarre l’application ?\",\"options\":[\"server.js\",\"User.js\",\"authController.js\"],\"correctAnswer\":\"server.js\"},{\"type\":\"qcm\",\"question\":\"Quel est l’avantage principal d’une structure MVC ?\",\"options\":[\"Séparer les responsabilités du serveur\",\"Supprimer les routes\",\"Compiler Angular côté navigateur\"],\"correctAnswer\":\"Séparer les responsabilités du serveur\"}]"
+    },
+    {
+      "id": 16,
+      "technology": "Node",
+      "title": "Déploiement",
+      "description": "Préparer une API Node.js pour la production.",
+      "points": "[\"Concept principal expliqué\",\"Exemple pratique disponible\",\"Quiz pour vérifier les acquis\"]",
+      "questions": "[{\"type\":\"qcm\",\"question\":\"Quel outil lance un processus Node.js sous surveillance en production ?\",\"options\":[\"PM2\",\"Vitest\",\"Prettier\"],\"correctAnswer\":\"PM2\"},{\"type\":\"qcm\",\"question\":\"Quelle commande nomme un processus API \\\"api\\\" ?\",\"options\":[\"pm2 start server.js --name \\\"api\\\"\",\"node server.js --stop\",\"npm test server.js\"],\"correctAnswer\":\"pm2 start server.js --name \\\"api\\\"\"},{\"type\":\"qcm\",\"question\":\"Où configure-t-on habituellement les variables de production ?\",\"options\":[\"Dans l’environnement ou un fichier .env protégé\",\"Dans le fichier HTML\",\"Dans un composant Angular\"],\"correctAnswer\":\"Dans l’environnement ou un fichier .env protégé\"},{\"type\":\"qcm\",\"question\":\"Quel élément vérifie qu’une API est prête avant publication ?\",\"options\":[\"Des tests HTTP des routes principales\",\"La couleur du terminal\",\"La taille du favicon\"],\"correctAnswer\":\"Des tests HTTP des routes principales\"},{\"type\":\"qcm\",\"question\":\"Pourquoi relancer via un gestionnaire de processus ?\",\"options\":[\"Pour garder le serveur disponible après arrêt ou redémarrage\",\"Pour supprimer les logs\",\"Pour désactiver Express\"],\"correctAnswer\":\"Pour garder le serveur disponible après arrêt ou redémarrage\"}]"
+    }
+  ]
+}
