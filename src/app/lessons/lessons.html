@@ -1,0 +1,228 @@
+<main class="lessons-container">
+    <header class="lessons-hero">
+        <span class="course-badge">Parcours Full-Stack</span>
+        <h1 class="main-title">Liste des Cours &amp; Quiz</h1>
+        <p class="main-subtitle">Sélectionne un module pour explorer les chapitres et lancer les quiz.</p>
+        <div class="course-summary" aria-label="Résumé du parcours">
+            <span>2 modules</span>
+            <span>{{ getQuizzesByTech('angular').length + getQuizzesByTech('node').length }} chapitres</span>
+            <span>{{ getQuizzesByTech('angular').length + getQuizzesByTech('node').length }} quiz</span>
+        </div>
+    </header>
+
+    <div class="accordion-wrapper">
+        <section class="tech-section angular-section" [class.is-open]="isAngularOpen">
+            <button type="button"
+                    class="tech-header"
+                    (click)="toggleSection('angular')"
+                    [attr.aria-expanded]="isAngularOpen"
+                    aria-controls="angular-chapters">
+                <span class="tech-icon" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" role="img">
+                        <path d="M32 4 56 12 52 48 32 60 12 48 8 12Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M32 12 47 50h-7l-2.8-8H25l-3 8h-7Zm-3 24h7l-3.5-10Z" fill="currentColor"/>
+                    </svg>
+                </span>
+
+                <span class="tech-heading">
+                    <span class="tech-title">Module Angular</span>
+                    <span class="tech-description">Composants, services, routing et HTTP</span>
+                </span>
+
+                <span class="tech-meta">
+                    <span>
+                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M3 2.5h6.5A2.5 2.5 0 0 1 12 5v8.5H5.5A2.5 2.5 0 0 1 3 11Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                            <path d="M5.5 13.5V5M3 11c0-1.38 1.12-2.5 2.5-2.5H12" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                        </svg>
+                        {{ getQuizzesByTech('angular').length }} chapitres
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="m9.5 1.5-6 7h4l-1 6 6-8h-4Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                        </svg>
+                        {{ getQuizzesByTech('angular').length }} quiz
+                    </span>
+                </span>
+
+                <svg class="module-chevron" [class.is-open]="isAngularOpen"
+                     viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <div id="angular-chapters" class="chapters-collapse" [class.is-open]="isAngularOpen">
+                <div class="chapters-collapse-inner">
+                    <div class="chapters-list">
+                        <article *ngFor="let quiz of getQuizzesByTech('angular')"
+                                 class="chapter-block"
+                                 [class.is-open]="activeSubSectionId === quiz.id">
+                            <button type="button"
+                                    class="chapter-header"
+                                    (click)="toggleSubSection(quiz.id)"
+                                    [attr.aria-expanded]="activeSubSectionId === quiz.id"
+                                    [attr.aria-controls]="'angular-chapter-' + quiz.id">
+                                <span class="chapter-number">{{ quiz.id < 10 ? '0' + quiz.id : quiz.id }}</span>
+                                <span class="chapter-heading">
+                                    <h2>{{ quiz.title }}</h2>
+                                </span>
+                                <svg class="chapter-chevron" [class.is-open]="activeSubSectionId === quiz.id"
+                                     viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+
+                            <div class="chapter-detail-collapse" [class.is-open]="activeSubSectionId === quiz.id">
+                                <div class="chapter-detail-inner">
+                                    <div [id]="'angular-chapter-' + quiz.id" class="chapter-details">
+                                        <div class="details-content">
+                                            <h3>Objectifs du chapitre</h3>
+                                            <p class="chap-desc">{{ quiz.description }}</p>
+
+                                            <ul class="points-list">
+                                                <li *ngFor="let point of parsePoints(quiz.points)">
+                                                    {{ point }}
+                                                </li>
+                                            </ul>
+
+                                            <div class="w3-example-block">
+                                                <div class="example-header">
+                                                    <span>Exemple de code pratique</span>
+                                                    <span class="lang-badge">TypeScript / HTML</span>
+                                                </div>
+                                                <div class="example-code-body">
+                                                    <pre><code>{{ getExampleCode(quiz.id) }}</code></pre>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="chapter-actions">
+                                            <span class="course-action">Cours</span>
+                                            <a [routerLink]="['/quiz', quiz.id]" class="btn-start-quiz">
+                                                <span>Lancer le quiz</span>
+                                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                    <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <p *ngIf="getQuizzesByTech('angular').length === 0" class="empty-message">
+                            Aucun chapitre disponible pour Angular.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-section node-section" [class.is-open]="isNodeOpen">
+            <button type="button"
+                    class="tech-header"
+                    (click)="toggleSection('node')"
+                    [attr.aria-expanded]="isNodeOpen"
+                    aria-controls="node-chapters">
+                <span class="tech-icon" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" role="img">
+                        <path d="M32 5 54 17.5v29L32 59 10 46.5v-29Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M24 43V21h6.2v16.9h7.6V21H44v22Z" fill="currentColor"/>
+                    </svg>
+                </span>
+
+                <span class="tech-heading">
+                    <span class="tech-title">Module Node.js</span>
+                    <span class="tech-description">Express, API REST, sécurité et bases de données</span>
+                </span>
+
+                <span class="tech-meta">
+                    <span>
+                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M3 2.5h6.5A2.5 2.5 0 0 1 12 5v8.5H5.5A2.5 2.5 0 0 1 3 11Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                            <path d="M5.5 13.5V5M3 11c0-1.38 1.12-2.5 2.5-2.5H12" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                        </svg>
+                        {{ getQuizzesByTech('node').length }} chapitres
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="m9.5 1.5-6 7h4l-1 6 6-8h-4Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                        </svg>
+                        {{ getQuizzesByTech('node').length }} quiz
+                    </span>
+                </span>
+
+                <svg class="module-chevron" [class.is-open]="isNodeOpen"
+                     viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <div id="node-chapters" class="chapters-collapse" [class.is-open]="isNodeOpen">
+                <div class="chapters-collapse-inner">
+                    <div class="chapters-list">
+                        <article *ngFor="let quiz of getQuizzesByTech('node')"
+                                 class="chapter-block"
+                                 [class.is-open]="activeSubSectionId === quiz.id">
+                            <button type="button"
+                                    class="chapter-header"
+                                    (click)="toggleSubSection(quiz.id)"
+                                    [attr.aria-expanded]="activeSubSectionId === quiz.id"
+                                    [attr.aria-controls]="'node-chapter-' + quiz.id">
+                                <span class="chapter-number">{{ quiz.id < 10 ? '0' + quiz.id : quiz.id }}</span>
+                                <span class="chapter-heading">
+                                    <h2>{{ quiz.title }}</h2>
+                                </span>
+                                <svg class="chapter-chevron" [class.is-open]="activeSubSectionId === quiz.id"
+                                     viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+
+                            <div class="chapter-detail-collapse" [class.is-open]="activeSubSectionId === quiz.id">
+                                <div class="chapter-detail-inner">
+                                    <div [id]="'node-chapter-' + quiz.id" class="chapter-details">
+                                        <div class="details-content">
+                                            <h3>Objectifs du chapitre</h3>
+                                            <p class="chap-desc">{{ quiz.description }}</p>
+
+                                            <ul class="points-list">
+                                                <li *ngFor="let point of parsePoints(quiz.points)">
+                                                    {{ point }}
+                                                </li>
+                                            </ul>
+
+                                            <div class="w3-example-block">
+                                                <div class="example-header">
+                                                    <span>Exemple de code pratique</span>
+                                                    <span class="lang-badge">JavaScript / Backend</span>
+                                                </div>
+                                                <div class="example-code-body">
+                                                    <pre><code>{{ getExampleCode(quiz.id) }}</code></pre>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="chapter-actions">
+                                            <span class="course-action">Cours</span>
+                                            <a [routerLink]="['/quiz', quiz.id]" class="btn-start-quiz">
+                                                <span>Lancer le quiz</span>
+                                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                    <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <p *ngIf="getQuizzesByTech('node').length === 0" class="empty-message">
+                            Aucun chapitre disponible pour Node.js.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>

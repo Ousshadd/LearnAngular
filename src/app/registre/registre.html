@@ -1,0 +1,46 @@
+<div class="login-container">
+    <div class="login-box">
+        <div class="login-header">
+            <h2 class="login-title">Inscription</h2>
+            <p class="login-subtitle">Créez votre compte pour commencer à apprendre</p>
+        </div>
+
+        <p *ngIf="errorMessage" style="color: #ef4444; text-align: center; font-weight: 600;">{{ errorMessage }}</p>
+
+        <form class="login-form" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="fullname">Nom complet</label>
+                <div class="input-wrapper">
+                    <input type="text" id="fullname" name="fullname" [(ngModel)]="userData.fullname" placeholder="Oussama Haddouche" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Adresse Email</label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" name="email" [(ngModel)]="userData.email" placeholder="nom@exemple.com" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" [(ngModel)]="userData.password" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="ConfirmPassword">Confirmer le mot de passe</label>
+                <div class="input-wrapper">
+                    <input type="password" id="ConfirmPassword" name="ConfirmPassword" [(ngModel)]="userData.confirmPassword" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">Créer un compte</button>
+        </form>
+
+        <div class="login-footer">
+            <p>Vous avez déjà un compte ? <a routerLink="/login" class="register-link">Se connecter</a></p>
+        </div>
+    </div>
+</div>

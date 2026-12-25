@@ -1,0 +1,27 @@
+<div class="hero-container">
+
+    <div class="text-section">
+        <h1 class="static-text">Learn</h1>
+
+        <div class="terminal-box">
+            <span class="dynamic-text">{{ currentText }}</span>
+            <span class="cursor">|</span>
+        </div>
+
+        <h2 class="title">Prêt à propulser vos compétences ?</h2>
+
+        <p class="desc">
+            Maîtrisez le développement web par la pratique grâce à nos cours structurés,
+            nos quiz en temps réel et une validation finale.
+        </p>
+
+        <div class="auth-buttons">
+            <button routerLink="/registre" class="btn btn-primary">S'inscrire</button>
+            <button routerLink="/login" class="btn btn-secondary">Se connecter</button>
+        </div>
+    </div>
+    <div class="image-section">
+        <img src="assets/images/angular-neon.png" alt="Angular Neon" class="neon-logo">
+    </div>
+</div>
+<router-outlet></router-outlet>

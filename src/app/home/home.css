@@ -1,0 +1,200 @@
+/* ==========================================
+   1. CONTENEUR PRINCIPAL & LAYOUT GLOBAL
+   ========================================== */
+.hero-container {
+  display: flex;
+  flex-direction: row;
+  /* FIX CRUCIAL : Force l'alignement côte à côte (Texte à gauche, Image à droite) */
+  align-items: center;
+  justify-content: space-between;
+  background-color: #0b0204;
+  /* Ajusté pour fusionner parfaitement avec le fond noir/rouge de l'image */
+  min-height: 100vh;
+  /* Remplit toute la hauteur de l'écran */
+  padding: 0 0 0 8%;
+  /* Supprime la marge à droite pour laisser l'image toucher le bord de l'écran */
+  overflow: hidden;
+  /* Évite les barres de défilement indésirables */
+  box-sizing: border-box;
+}
+
+/* Section de gauche : Blocs de textes et boutons */
+.text-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Aligne rigoureusement tous les éléments à gauche */
+  text-align: left;
+  flex: 1;
+  /* Distribue l'espace équitablement avec l'image */
+  max-width: 550px;
+  /* Limite la largeur pour une lecture confortable */
+  min-width: 350px;
+  /* Empêche le texte d'être trop écrasé sur les écrans moyens */
+  padding-right: 2rem;
+  /* Espace de sécurité avant l'image */
+  z-index: 2;
+  /* Reste au-dessus de l'image si réduction extrême de l'écran */
+}
+
+/* ==========================================
+   2. ZONE TEXTE TERMINAL (LEARN /ANGULAR)
+   ========================================== */
+.static-text {
+  color: #ffffff;
+  font-size: 4.5rem;
+  /* Augmenté pour un effet Hero plus imposant */
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.terminal-box {
+  background-color: #160a0d;
+  /* Fond sombre teinté de rouge */
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  border-left: 4px solid #ef4444;
+  /* Rappel du rouge néon */
+  margin-bottom: 1.5rem;
+  align-self: flex-start;
+}
+
+.dynamic-text {
+  color: #ef4444;
+  /* CORRECTION : Changé du bleu vers le rouge éclatant assorti à ton image */
+  font-size: 3.5rem;
+  font-weight: bold;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.cursor {
+  color: #ef4444;
+  /* Assorti au texte */
+  font-size: 3.5rem;
+  font-weight: bold;
+  font-family: 'Courier New', Courier, monospace;
+  animation: blink 0.8s infinite;
+  margin-left: 4px;
+}
+
+/* ==========================================
+   3. TITRE ACCENTUÉ & DESCRIPTION
+   ========================================== */
+.title {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 600;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-left: 4px solid #ef4444;
+  /* La barre verticale rouge de gauche */
+  padding-left: 12px;
+  /* Écart entre la barre et le début de "Prêt à..." */
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  align-self: flex-start;
+}
+
+.desc {
+  color: #9ca3af;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 500px;
+  margin-top: 0.5rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ==========================================
+   4. BOUTONS D'AUTHENTIFICATION
+   ========================================== */
+.auth-buttons {
+  display: flex;
+  gap: 1rem;
+  /* Écart entre le bouton inscription et connexion */
+  margin-top: 2rem;
+  align-self: flex-start;
+}
+
+.btn {
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Bouton principal : S'inscrire */
+.btn-primary {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: 2px solid #ef4444;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+  transform: translateY(-2px);
+  /* Léger effet de surélévation */
+}
+
+/* Bouton secondaire : Se connecter */
+.btn-secondary {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #374151;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: #ef4444;
+  color: #ef4444;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ==========================================
+   5. SECTION VISUELLE (IMAGE DROITE)
+   ========================================== */
+.image-section {
+  flex: 1;
+  /* Prend l'autre moitié de l'écran à droite */
+  height: 100vh;
+  /* Remplit toute la hauteur disponible */
+  display: flex;
+  justify-content: flex-end;
+}
+
+.neon-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Remplit l'espace sans aucune déformation de ton image */
+  object-position: center left;
+  /* Garde le logo bien visible au recadrage */
+
+  /* Dégradé de transition fluide pour fondre le bord gauche de l'image dans le noir de l'app */
+  mask-image: linear-gradient(to right, transparent 0%, black 15%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%);
+}
+
+/* ==========================================
+   6. ANIMATIONS
+   ========================================== */
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}

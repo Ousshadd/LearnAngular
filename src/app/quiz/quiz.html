@@ -1,0 +1,180 @@
+<div class="quiz-page">
+    <div class="quiz-state" *ngIf="isLoading">Chargement du quiz...</div>
+    <div class="quiz-state quiz-error" *ngIf="!isLoading && loadError">{{ loadError }}</div>
+
+    <div class="quiz-container"
+         [class.angular-quiz]="quizData?.technology?.toLowerCase() === 'angular'"
+         [class.node-quiz]="quizData?.technology?.toLowerCase() === 'node'"
+         *ngIf="quizData && !quizFinished">
+        <a routerLink="/lessons" class="back-to-courses" aria-label="Retour aux cours">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 12H5m5-5-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Retour aux cours</span>
+        </a>
+
+        <!-- Barre de progression -->
+        <div class="progress-bar-wrapper">
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" [style.width.%]="progressPercent"></div>
+            </div>
+            <span class="progress-label">{{ currentQuestionIndex + 1 }} / {{ questions.length }}</span>
+        </div>
+
+        <div class="quiz-box">
+            <!-- Header avec titre + type badge -->
+            <div class="quiz-header">
+                <div class="header-left">
+                    <h2>{{ quizData.title }}</h2>
+                    <span class="type-badge" [class.badge-qcm]="currentQuestion?.type === 'qcm'"
+                        [class.badge-text]="currentQuestion?.type === 'text'"
+                        [class.badge-fill]="currentQuestion?.type === 'fill'">
+                        {{ getTypeLabel(currentQuestion?.type) }}
+                    </span>
+                </div>
+                <span class="score-live">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="m8 1.5 1.9 3.85 4.25.62-3.08 3 0.73 4.23L8 11.18l-3.8 2.02.73-4.23-3.08-3 4.25-.62Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                    </svg>
+                    Score : {{ score }}
+                </span>
+            </div>
+
+            <!-- Question Text -->
+            <div class="question-section">
+                <p class="question-text">{{ currentQuestion?.questionText }}</p>
+            </div>
+
+            <!-- ========== TYPE: QCM ========== -->
+            <div class="answer-section" *ngIf="currentQuestion?.type === 'qcm' || !currentQuestion?.type">
+                <div class="options-grid">
+                    <button type="button" *ngFor="let option of currentQuestion?.options; let i = index" class="option-card"
+                        [class.selected]="selectedAnswer === option && !isAnswerChecked"
+                        [class.correct]="isAnswerChecked && option === currentQuestion?.correctAnswer"
+                        [class.incorrect]="isAnswerChecked && selectedAnswer === option && option !== currentQuestion?.correctAnswer"
+                        [class.disabled]="isAnswerChecked"
+                        [disabled]="isAnswerChecked"
+                        (click)="selectedAnswer = option">
+                        <span class="option-letter">{{ 'ABCD'[i] }}</span>
+                        <span class="option-text">{{ option }}</span>
+                        <span class="option-icon"
+                            *ngIf="isAnswerChecked && option === currentQuestion?.correctAnswer">
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8.5 6.3 12 13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="option-icon wrong"
+                            *ngIf="isAnswerChecked && selectedAnswer === option && option !== currentQuestion?.correctAnswer">
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ========== TYPE: TEXT ========== -->
+            <div class="answer-section" *ngIf="currentQuestion?.type === 'text'">
+                <div class="text-answer-wrapper">
+                    <input type="text" class="text-answer-input" [(ngModel)]="textAnswer" [disabled]="isAnswerChecked"
+                        placeholder="Tapez votre réponse ici..." (keyup.enter)="canSubmit() ? checkAnswer() : null"
+                        [class.input-correct]="isAnswerChecked && answerFeedback === 'correct'"
+                        [class.input-incorrect]="isAnswerChecked && answerFeedback === 'incorrect'">
+                </div>
+            </div>
+
+            <!-- ========== TYPE: FILL ========== -->
+            <div class="answer-section" *ngIf="currentQuestion?.type === 'fill'">
+                <div class="code-fill-block">
+                    <div class="code-fill-header">
+                        <span class="code-icon">💻</span>
+                        <span>Complétez les espaces vides</span>
+                    </div>
+                    <div class="code-fill-body">
+                        <pre class="code-content"><ng-container *ngFor="let segment of getCodeSegments(); let i = index"><span class="code-segment">{{ segment }}</span><input *ngIf="i < fillAnswers.length"
+                                type="text"
+                                class="fill-blank-input"
+                                [(ngModel)]="fillAnswers[i]"
+                                [disabled]="isAnswerChecked"
+                                [placeholder]="'...'"
+                                [class.fill-correct]="isAnswerChecked && (fillAnswers[i] || '').trim().toLowerCase() === getBlankValue(i).trim().toLowerCase()"
+                                [class.fill-incorrect]="isAnswerChecked && (fillAnswers[i] || '').trim().toLowerCase() !== getBlankValue(i).trim().toLowerCase()"
+                                [style.width.ch]="(getBlankValue(i).length || 5) + 3"></ng-container></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== FEEDBACK ZONE ========== -->
+            <div class="feedback-zone" *ngIf="isAnswerChecked">
+                <div class="feedback-card" [class.feedback-correct]="answerFeedback === 'correct'"
+                    [class.feedback-incorrect]="answerFeedback === 'incorrect'">
+                    <div class="feedback-icon">{{ answerFeedback === 'correct' ? '✅' : '❌' }}</div>
+                    <div class="feedback-content">
+                        <p class="feedback-title">{{ answerFeedback === 'correct' ? 'Bonne réponse !' : 'Mauvaise
+                            réponse' }}</p>
+                        <p class="feedback-answer" *ngIf="answerFeedback === 'incorrect'">
+                            La bonne réponse était : <strong>{{ getCorrectAnswerDisplay() }}</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== ACTIONS ========== -->
+            <div class="actions-section">
+                <span class="answer-status" *ngIf="!isAnswerChecked">
+                    {{ canSubmit() ? 'Réponse prête à être vérifiée' : 'Sélectionne une réponse' }}
+                </span>
+                <span class="answer-status validated" *ngIf="isAnswerChecked">
+                    {{ answerFeedback === 'correct' ? 'Bonne réponse !' : 'Réponse vérifiée' }}
+                </span>
+                <div class="action-buttons">
+                    <button type="button" class="btn-check" *ngIf="!isAnswerChecked" [disabled]="!canSubmit()" (click)="checkAnswer()">
+                        Vérifier
+                    </button>
+                    <button type="button" class="btn-next" *ngIf="isAnswerChecked" (click)="nextQuestion()">
+                        {{ currentQuestionIndex === questions.length - 1 ? 'Voir les résultats' : 'Question suivante' }}
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== RESULT SCREEN ========== -->
+    <div class="result-container" *ngIf="quizFinished">
+        <div class="result-box">
+            <div class="result-icon">{{ scorePercent >= 70 ? '🏆' : scorePercent >= 40 ? '💪' : '📚' }}</div>
+
+            <h2 class="result-title" *ngIf="scorePercent >= 70">Félicitations !</h2>
+            <h2 class="result-title medium" *ngIf="scorePercent >= 40 && scorePercent < 70">Bien joué !</h2>
+            <h2 class="result-title low" *ngIf="scorePercent < 40">Continuez à apprendre !</h2>
+
+            <p class="result-text" *ngIf="scorePercent >= 70">Vous maîtrisez ce module. Excellent travail !</p>
+            <p class="result-text" *ngIf="scorePercent >= 40 && scorePercent < 70">Pas mal, mais vous pouvez encore
+                progresser.</p>
+            <p class="result-text" *ngIf="scorePercent < 40">Revoyez les leçons et réessayez le quiz.</p>
+
+            <div class="score-circle-wrapper">
+                <div class="score-circle" [class.score-high]="scorePercent >= 70"
+                    [class.score-medium]="scorePercent >= 40 && scorePercent < 70"
+                    [class.score-low]="scorePercent < 40">
+                    <span class="score-number">{{ score }}</span>
+                    <span class="score-divider">/</span>
+                    <span class="score-total">{{ questions.length }}</span>
+                </div>
+                <div class="score-percent" [class.score-high]="scorePercent >= 70"
+                    [class.score-medium]="scorePercent >= 40 && scorePercent < 70"
+                    [class.score-low]="scorePercent < 40">
+                    {{ scorePercent }}%
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn-retry" (click)="restartQuiz()">🔄 Réessayer le quiz</button>
+                <a routerLink="/lessons" class="btn-back">← Retour aux leçons</a>
+            </div>
+        </div>
+    </div>
+</div>

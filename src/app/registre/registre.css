@@ -1,0 +1,137 @@
+/* 1. Conteneur principal : isole et centre au milieu de l'écran */
+.login-container {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background-color: #0b0204 !important;
+    /* Même fond sombre que l'accueil et le login */
+    min-height: 100vh !important;
+    width: 100vw !important;
+    margin: 0 !important;
+    padding: 2rem !important;
+    box-sizing: border-box !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2. La boîte du formulaire */
+.login-box {
+    background-color: #110608;
+    border: 1px solid #220f12;
+    border-radius: 16px;
+    padding: 3rem 2.5rem;
+    width: 100%;
+    max-width: 450px;
+    /* Légèrement plus large pour accommoder les 4 champs confortablement */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(239, 68, 68, 0.05);
+    box-sizing: border-box;
+}
+
+/* 3. En-tête */
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-title {
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+}
+
+.login-subtitle {
+    color: #9ca3af;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* 4. Alignement vertical strict */
+.login-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.2rem !important;
+    /* Espace équilibré pour ne pas étirer la boîte vers le bas */
+    width: 100%;
+}
+
+.form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.4rem !important;
+    width: 100%;
+}
+
+label {
+    color: #e5e7eb;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.input-wrapper {
+    width: 100%;
+}
+
+/* 5. Design des Inputs */
+.input-wrapper input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background-color: #1a0d10;
+    border: 2px solid #374151;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Effet au clic (Focus) */
+.input-wrapper input:focus {
+    outline: none;
+    border-color: #ef4444;
+    /* Halos rouge néon assortis */
+    background-color: #241115;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.2);
+}
+
+/* 6. Bouton Soumettre */
+.btn-login {
+    width: 100%;
+    padding: 0.9rem;
+    background-color: #ef4444;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+    margin-top: 1rem;
+}
+
+.btn-login:hover {
+    background-color: #dc2626;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+    transform: translateY(-1px);
+}
+
+/* 7. Pied de page */
+.login-footer {
+    text-align: center;
+    margin-top: 2rem;
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+.register-link {
+    color: #ef4444;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+    color: #dc2626;
+}
